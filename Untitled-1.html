@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Famille - Détails Personnels</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #333;
+            padding: 20px;
+        }
+        
+        .container {
+            background-color: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+            padding: 40px;
+            text-align: center;
+            max-width: 600px;
+            width: 100%;
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .logo {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 20px;
+            color: #6e8efb;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        h1 {
+            margin-bottom: 30px;
+            color: #333;
+        }
+        
+        p {
+            margin-bottom: 30px;
+            line-height: 1.6;
+            color: #555;
+        }
+        
+        .btn {
+            background: linear-gradient(to right, #6e8efb, #a777e3);
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(110, 142, 251, 0.4);
+            margin: 10px;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(110, 142, 251, 0.6);
+        }
+        
+        .btn:active {
+            transform: translateY(0);
+        }
+        
+        .welcome-message {
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+            transition: all 0.8s ease;
+            margin-top: 0;
+        }
+        
+        .welcome-message.active {
+            max-height: 300px;
+            opacity: 1;
+            margin-top: 30px;
+        }
+        
+        .welcome-content {
+            background: linear-gradient(135deg, #6e8efb, #a777e3);
+            color: white;
+            padding: 25px;
+            border-radius: 15px;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .welcome-content h2 {
+            margin-bottom: 15px;
+            font-size: 1.8rem;
+        }
+        
+        .family-buttons {
+            display: none;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-top: 30px;
+        }
+        
+        .family-buttons.active {
+            display: flex;
+            animation: fadeIn 1s ease;
+        }
+        
+        .details-container {
+            display: none;
+            margin-top: 30px;
+            padding: 20px;
+            background: #f8f9fa;
+            border-radius: 15px;
+            text-align: left;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+        
+        .details-container.active {
+            display: block;
+            animation: fadeIn 0.5s ease;
+        }
+        
+        .person-details {
+            margin-bottom: 15px;
+        }
+        
+        .person-details h3 {
+            color: #6e8efb;
+            margin-bottom: 10px;
+            border-bottom: 2px solid #a777e3;
+            padding-bottom: 5px;
+        }
+        
+        .person-details p {
+            margin-bottom: 8px;
+            color: #555;
+        }
+        
+        .close-btn {
+            background: #ff6b6b;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .close-btn:hover {
+            background: #ff4c4c;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        
+        @media (max-width: 600px) {
+            .container {
+                padding: 25px;
+            }
+            
+            .logo {
+                font-size: 2.5rem;
+            }
+            
+            h1 {
+                font-size: 1.5rem;
+            }
+            
+            .btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">Famille</div>
+        <h1>Découvrez les membres de la famille</h1>
+        <p>Cliquez sur le bouton "Commencer" pour afficher les membres de la famille et leurs détails.</p>
+        
+        <button class="btn" id="startBtn">Commencer</button>
+        
+        <div class="welcome-message" id="welcomeMessage">
+            <div class="welcome-content">
+                <h2>Bienvenue!</h2>
+                <p>Voici les membres de notre famille. Cliquez sur chaque nom pour voir leurs détails.</p>
+            </div>
+        </div>
+        
+        <div class="family-buttons" id="familyButtons">
+            <button class="btn person-btn" data-person="fathi">FATHI</button>
+            <button class="btn person-btn" data-person="hela">HELA</button>
+            <button class="btn person-btn" data-person="omar">OMAR</button>
+            <button class="btn person-btn" data-person="dina">DINA</button>
+            <button class="btn person-btn" data-person="ayhem">AYHEM</button>
+        </div>
+        
+        <div class="details-container" id="detailsContainer">
+            <!-- Les détails seront insérés ici dynamiquement -->
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const startBtn = document.getElementById('startBtn');
+            const welcomeMessage = document.getElementById('welcomeMessage');
+            const familyButtons = document.getElementById('familyButtons');
+            const detailsContainer = document.getElementById('detailsContainer');
+            
+            // Données des membres de la famille
+            const familyData = {
+                fathi: {
+                    role: "Père",
+                    name: "Fathi",
+                    birthDate: "16 Mai 1969",
+                    details: "Fathi est le père de la famille. Il est né le 16 Mai 1969."
+                },
+                hela: {
+                    role: "Mère",
+                    name: "Hela",
+                    birthDate: "9 Février 1972",
+                    details: "Hela est la mère de la famille. Elle est née le 9 Février 1972."
+                },
+                omar: {
+                    role: "Frère",
+                    name: "Omar",
+                    birthDate: "9 Février 2000",
+                    details: "Omar est le frère de la famille. Il est né le 9 Février 2000."
+                },
+                dina: {
+                    role: "Sœur",
+                    name: "Dina",
+                    birthDate: "18 Décembre 2002",
+                    details: "Dina est la sœur de la famille. Elle est née le 18 Décembre 2002."
+                },
+                ayhem: {
+                    role: "Plus jeune de la famille",
+                    name: "Ayhem",
+                    birthDate: "26 Mars 2008",
+                    details: "Ayhem est le plus jeune membre de la famille. Il est né le 26 Mars 2008."
+                }
+            };
+            
+            startBtn.addEventListener('click', function() {
+                // Afficher le message de bienvenue
+                welcomeMessage.classList.add('active');
+                
+                // Changer le texte du bouton
+                startBtn.textContent = "Chargement...";
+                startBtn.disabled = true;
+                
+                // Après 5 secondes, cacher le message de bienvenue et afficher les boutons de la famille
+                setTimeout(function() {
+                    welcomeMessage.classList.remove('active');
+                    familyButtons.classList.add('active');
+                    startBtn.style.display = 'none';
+                }, 5000);
+            });
+            
+            // Ajouter des écouteurs d'événements à tous les boutons de personne
+            const personButtons = document.querySelectorAll('.person-btn');
+            personButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    const person = this.getAttribute('data-person');
+                    showPersonDetails(person);
+                });
+            });
+            
+            function showPersonDetails(person) {
+                const personData = familyData[person];
+                
+                // Générer le HTML pour les détails
+                const detailsHTML = `
+                    <div class="person-details">
+                        <h3>${personData.name} - ${personData.role}</h3>
+                        <p><strong>Date de naissance:</strong> ${personData.birthDate}</p>
+                        <p>${personData.details}</p>
+                    </div>
+                    <button class="close-btn" id="closeDetails">Fermer</button>
+                `;
+                
+                // Insérer le HTML dans le conteneur
+                detailsContainer.innerHTML = detailsHTML;
+                detailsContainer.classList.add('active');
+                
+                // Ajouter un écouteur d'événements au bouton Fermer
+                document.getElementById('closeDetails').addEventListener('click', function() {
+                    detailsContainer.classList.remove('active');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
